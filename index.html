@@ -3,31 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sevich — Portfolio</title>
+    <title>Sevich — Shaxsiy Sahifa va Rejalashtiruvchi</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: #eef2f7;
-            padding: 50px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
         }
-
+        body {
+            background-color: #fdf2f8;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #db2777, #9333ea);
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.6rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #db2777;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+            padding: 14px 0;
+        }
+        nav a {
+            color: #374151;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #db2777;
+        }
+        .container {
+            max-width: 920px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+        section {
+            margin-bottom: 50px;
+        }
+        h2 {
+            font-size: 1.8rem;
+            color: #111827;
+            margin-bottom: 18px;
+            border-left: 5px solid #db2777;
+            padding-left: 14px;
+        }
         .card {
             background: white;
-            padding: 30px;
-            border-radius: 15px;
-            max-width: 500px;
-            margin: auto;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.08);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .grid .card h3 {
+            color: #db2777;
+            margin-bottom: 8px;
+        }
+        /* Interaktiv To-Do List bo'limi */
+        .todo-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .todo-input-group input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #fbcfe8;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .todo-input-group input:focus {
+            border-color: #db2777;
+        }
+        .todo-input-group button {
+            background: #db2777;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .todo-input-group button:hover {
+            background: #be185d;
+        }
+        ul.todo-list {
+            list-style: none;
+        }
+        ul.todo-list li {
+            background: #fdf2f8;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #9333ea;
+        }
+        ul.todo-list li.done span {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        .del-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        footer {
+            background: #1f2937;
+            color: #d1d5db;
+            text-align: center;
+            padding: 22px 20px;
+            margin-top: 50px;
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>Sevich</h1>
-        <h2>Dasturchi / IT talabasi</h2>
-        <p>Men Cloud Computing va dasturlashni o'rganyapman.</p>
-        <p>GitHub portfolio sahifam.</p>
+
+    <header>
+        <h1>Salom, men Sevich!</h1>
+        <p>Raqamli texnologiyalar, veb-dizayn va zamonaviy dasturlash asoslari bo‘yicha shaxsiy veb-loyiham.</p>
+        <a href="#planner" class="btn">Vazifalar ro‘yxatini ochish</a>
+    </header>
+
+    <nav>
+        <a href="#about">Men haqimda</a>
+        <a href="#interests">Qiziqishlar</a>
+        <a href="#planner">Kunlik Reja</a>
+        <a href="#contact">Aloqa</a>
+    </nav>
+
+    <div class="container">
+        <section id="about">
+            <h2>Men haqimda</h2>
+            <div class="card">
+                <p>Men Sevich — veb-texnologiyalar, grafik dizayn va foydalanuvchilar uchun qulay raqamli interfeyslar yaratishga qiziqaman. Ushbu sahifa HTML5, CSS3 va JavaScript imkoniyatlarini amalda qo‘llash maqsadida tayyorlandi.</p>
+            </div>
+        </section>
+
+        <section id="interests">
+            <h2>O‘quv yo‘nalishlarim</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>UI/UX va Veb-dizayn</h3>
+                    <p>Ranglar uyg‘unligi, zamonaviy shriftlar va mobil qurilmalarga moslashuvchan maketlar yaratish.</p>
+                </div>
+                <div class="card">
+                    <h3>Frontend Dasturlash</h3>
+                    <p>HTML5 teglari, CSS3 animatsiyalari va JavaScript (DOM) orqali dinamik elementlarni boshqarish.</p>
+                </div>
+                <div class="card">
+                    <h3>Bulutli Xizmatlar</h3>
+                    <p>Loyihalarni GitHub omborida saqlash va GitHub Pages orqali internetga joylashtirish.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="planner">
+            <h2>Interaktiv kunlik vazifalar (To-Do List)</h2>
+            <div class="card">
+                <div class="todo-input-group">
+                    <input type="text" id="taskInput" placeholder="Yangi vazifa yozing (masalan: Amaliy ishni topshirish)...">
+                    <button onclick="addTask()">Qo‘shish</button>
+                </div>
+                <ul class="todo-list" id="taskList">
+                    <li onclick="toggleDone(this)">
+                        <span>HTML va CSS kodlarini GitHub’ga yuklash</span>
+                        <button class="del-btn" onclick="deleteTask(event, this)">O‘chirish</button>
+                    </li>
+                    <li onclick="toggleDone(this)">
+                        <span>GitHub Pages orqali havolani tekshirish</span>
+                        <button class="del-btn" onclick="deleteTask(event, this)">O‘chirish</button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Bog‘lanish</h2>
+            <div class="card">
+                <p><strong>Talaba:</strong> Sevich</p>
+                <p><strong>Telegram:</strong> @sevich_web</p>
+                <p><strong>Email:</strong> sevich.project@example.com</p>
+            </div>
+        </section>
     </div>
+
+    <footer>
+        <p>&copy; 2026 Sevich — Shaxsiy Veb-loyiha. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            if (text === '') return;
+
+            const li = document.createElement('li');
+            li.setAttribute('onclick', 'toggleDone(this)');
+            li.innerHTML = `<span>${text}</span> <button class="del-btn" onclick="deleteTask(event, this)">O‘chirish</button>`;
+            
+            document.getElementById('taskList').appendChild(li);
+            input.value = '';
+        }
+
+        function toggleDone(element) {
+            element.classList.toggle('done');
+        }
+
+        function deleteTask(event, btn) {
+            event.stopPropagation();
+            btn.parentElement.remove();
+        }
+    </script>
+
 </body>
 </html>
